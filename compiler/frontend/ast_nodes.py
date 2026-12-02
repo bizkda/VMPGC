@@ -5,7 +5,7 @@ from typing import List, Optional
 # ---------- bases ----------
 @dataclass
 class Node:
-    # position in the source file, used for error messages
+    # la position exact
     line: int = field(default=0, kw_only=True)
     column: int = field(default=0, kw_only=True)
 
@@ -140,7 +140,7 @@ class PrintStatement(Statement):
 @dataclass
 class ExpressionStatement(Statement):
     expression: Expression
-
+""" le type chekcker verifier la conformiter pour le statment(if ou else ..) mais pour les expressison non"""
 
 # ---------- declarations ----------
 @dataclass

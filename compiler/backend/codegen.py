@@ -42,12 +42,12 @@ class TypeTable:
             mask = sum(1 << i for i, t in enumerate(fields.values()) if is_reference(t))
             self._add(StructType(struct.name), STRUCT, struct.name, len(fields), mask)
 
-    def _add(self, type_, kind, name, field_count, pointer_mask):
+    def _add(self, type_, kind, name, field_count, pointer_mask): # add pour un struct ou un array
         type_id = len(self.entries) + 1
         self.entries.append(TypeEntry(type_id, kind, name, field_count, pointer_mask))
         self.ids[type_] = type_id
 
-    def id_of(self, type_):
+    def id_of(self, type_): # id of pour un type
         """The type_id of a struct type or an array type (arrays are added on demand)."""
         if type_ not in self.ids:
             assert isinstance(type_, ArrayType), f"unknown type {type_}"

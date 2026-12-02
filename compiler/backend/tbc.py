@@ -19,7 +19,7 @@ import struct
 from compiler.backend.bytecode import OPCODES, OPCODE_LIST, Instruction, StackMap, TypeEntry
 from compiler.backend.program import ProgramCode, FunctionInfo
 
-MAGIC = b"TBC1"
+MAGIC = b"TBC1" # the thing that makes it a .tbc file
 
 
 class TbcError(ValueError):

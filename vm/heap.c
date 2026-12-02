@@ -8,7 +8,7 @@
 #include <time.h>
 
 #include "vm.h"
-
+/* la fonction die permet de quitter le programme en cas d'erreur */
 void die(int code, const char *format, ...) {
     fflush(stdout);
     va_list arguments;
@@ -29,9 +29,9 @@ static double now_seconds(void) {
  *  creating and freeing the heap
  * --------------------------------------------------------------------- */
 int heap_init(Heap *heap, int algorithm, size_t total_bytes) {
-    memset(heap, 0, sizeof *heap);
+    memset(heap, 0, sizeof *heap);/*propre avant de remplir.*/
     heap->algorithm = algorithm;
-    total_bytes &= ~(size_t)15;
+    total_bytes &= ~(size_t)15; /*creation de semi espace*/
     heap->total_bytes = total_bytes;
 
     void *memory = NULL;
@@ -45,7 +45,7 @@ int heap_init(Heap *heap, int algorithm, size_t total_bytes) {
         header[1] = 0;
         heap->free_head = (Word)(uintptr_t)memory;
     } else {
-        heap->half_bytes = (total_bytes / 2) & ~(size_t)15;
+        heap->half_bytes = (total_bytes / 2) & ~(size_t)15; /*arrondis vers le bas */
         heap->current_space = 0;
         heap->alloc_ptr = heap->memory;
         heap->alloc_limit = heap->memory + heap->half_bytes;

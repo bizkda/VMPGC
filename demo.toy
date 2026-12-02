@@ -1,0 +1,14 @@
+struct Node { value: int; next: Node; }
+
+fun main(): int {
+    var keep: Node = new Node;
+    keep.value = 42;
+    var i: int = 0;
+    while (i < 1000) {
+        var garbage: Node = new Node;
+        garbage.value = i;
+        i = i + 1;
+    }
+    print(keep.value);
+    return 0;
+}

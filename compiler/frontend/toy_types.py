@@ -40,14 +40,12 @@ INT, BOOL, NULL = IntType(), BoolType(), NullType()
 
 
 def is_reference(type_) -> bool:
-    """True for struct and array types, and for the type of `null`
-    (all of them are values the GC has to look at)."""
+    """ null  et les node et les tableaux sont des refs"""
     return type_ == NULL or isinstance(type_, (StructType, ArrayType))
 
 
 def is_compatible(source, target) -> bool:
-    """Can a value of type `source` be used where `target` is expected?
-    Equal types, or `null` for any reference type."""
+    """null -> node acceptable meme type accpetable autre non."""
     return source == target or (source == NULL and is_reference(target))
 
 

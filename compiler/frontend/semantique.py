@@ -4,8 +4,9 @@ from compiler.frontend.toy_types import INT, BOOL, NULL, StructType, ArrayType, 
 
 
 def always_returns(statement):
-    """True if every path through `statement` ends with a return.
-    Conservative: a while loop is assumed to possibly never run."""
+    """le trucs iy3an des return am le foctions , if / else
+       ma d les boucle false psq izmer outdountara meme pas.
+    """
     if isinstance(statement, ReturnStatement):
         return True
     if isinstance(statement, Block):
@@ -18,6 +19,7 @@ def always_returns(statement):
 
 
 class FunctionSignature:
+    """ la declaration n la fonction """
     def __init__(self, name, parameter_types, return_type):
         self.name = name
         self.parameter_types = parameter_types
@@ -29,14 +31,14 @@ class Checker:
         self.program = program
         self.struct_fields = {}      # struct name -> {field name: type}
         self.functions = {}          # function name -> FunctionSignature
-        self.scopes = []             # a stack of dicts: variable name -> type
+        self.scopes = []             # la tables des symble n lcompilateur
         self.current_return_type = None
 
     def error(self, message, node):
         raise ToyError(message, node.line, node.column)
 
     def require_compatible(self, actual, expected, node):
-        """Raise a type mismatch error unless `actual` can be used as `expected`."""
+        """expexted kda found kda."""
         if not is_compatible(actual, expected):
             self.error(f"type mismatch: expected {expected}, found {actual}", node)
 
@@ -64,6 +66,7 @@ class Checker:
     # =================================================================
     #  pass 1: structs and functions
     # =================================================================
+    """ on fait la collect le nomdes struct les field les signature des fonction e lexectance du main"""
     def collect_declarations(self):
         # record every struct name first, so structs can refer to each other
         for struct in self.program.structs:
@@ -99,6 +102,7 @@ class Checker:
     # =================================================================
     #  scopes
     # =================================================================
+    """ lapiles des porte"""
     def enter_scope(self):
         self.scopes.append({})
 

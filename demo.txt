@@ -1,0 +1,61 @@
+I tested this program on your project. It allocates 1000 Node objects and keeps only one.
+
+1. Create demo.toy
+
+struct Node { value: int; next: Node; }
+
+fun main(): int {
+    var keep: Node = new Node;
+    keep.value = 42;
+    var i: int = 0;
+    while (i < 1000) {
+        var garbage: Node = new Node;
+        garbage.value = i;
+        i = i + 1;
+    }
+    print(keep.value);
+    return 0;
+}
+
+1000 objects of 32 bytes need about 32 KB. With a 4 KB heap this only works if the GC reclaims the garbage.
+
+2. Compile and show the bytecode (fish-compatible)
+
+fish
+python3 compiler/toyc.py demo.toy -o demo.tbc --dump
+
+Point out these lines of the real output:
+
+1 Node (struct, 2 fields, pointer mask 0b10): only next is a reference.
+0 NEW 1 ; Node | stack map: locals=0b101 ...: the safepoint. keep (bit 0) and garbage (bit 2) are references, and i (bit 1) is an int.
+
+3. Run on a tiny heap, with both collectors
+
+fish
+./vm/gcvm --gc=ms   --heap=4096 --gc-stats --verify demo.tbc
+./vm/gcvm --gc=copy --heap=4096 --gc-stats --verify demo.tbc
+
+Real output:
+
+42
+[gc] algo=ms   collectes=7  objets_alloues=1001 octets_alloues=32032 octets_recuperes=28224
+[gc] algo=copy collectes=16 objets_alloues=1001 octets_alloues=32032 octets_recuperes=31744
+32 KB were allocated in a 4 KB heap, so the GC recycled the memory.
+42 is printed, so the live object keep survived every collection.
+--verify checks the heap after each collection, and it found no error.
+
+4. Control: a big heap, so no GC is needed
+
+fish
+./vm/gcvm --gc=ms --heap=100000000 --gc-stats demo.tbc
+
+Result: collectes=0, and the same output 42.
+
+5. Stress mode (a collection before every allocation)
+
+fish
+./vm/gcvm --gc=copy --stress --verify demo.tbc
+
+6. Optional: show it visually with web/, which animates the heap step by step.
+
+Talking point: the stack-map bits tell the GC that keep is a root, so it is kept. garbage is overwritten on each iteration, so the previous object becomes unreachable and is freed.

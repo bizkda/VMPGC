@@ -25,7 +25,7 @@ HAS_OPERAND = {"PUSH_INT", "LOAD_LOCAL", "STORE_LOCAL", "JMP", "JZ",
 # instructions where the GC may run: a stack map is recorded for each of them
 SAFEPOINTS = {"NEW", "NEW_ARRAY", "CALL"}
 
-# What each instruction does to the operand stack: (values popped, value pushed).
+# What each instruction does to the operand stack: (values popped, type of value pushed).
 # pushed is "int" (not a reference), "ref" (a reference), None (nothing),
 # or "dynamic" (it depends on a type: the generator says which).
 # "dynamic" for pops means the number depends on the call.

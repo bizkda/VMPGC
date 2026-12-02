@@ -6,7 +6,7 @@
 #include "vm.h"
 
 typedef struct {
-    const uint8_t *data;
+    const uint8_t *data; /* the whole file */
     size_t size, position;
     int failed;
 } Reader;

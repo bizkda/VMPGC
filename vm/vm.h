@@ -10,7 +10,7 @@
 #include "opcodes.h"
 
 typedef int64_t Value;      /* an int, a bool, or a reference (the address of an object) */
-typedef uint64_t Word;
+typedef uint64_t Word; /* par exemple i les mask */
 
 /* ---------- exit codes (section 9 of the specifications) ---------- */
 #define EXIT_USAGE_ERROR   1
@@ -20,8 +20,8 @@ typedef uint64_t Word;
 #define EXIT_BAD_FILE      103
 
 /* ---------- limits ---------- */
-#define MAX_CALL_DEPTH    10000
-#define VALUE_STACK_SLOTS (1 << 20)
+#define MAX_CALL_DEPTH    10000 /* recursion */
+#define VALUE_STACK_SLOTS (1 << 20) 
 #define MAX_LOCALS        64
 #define MAX_STACK_DEPTH   64
 #define MAX_FIELDS        64
